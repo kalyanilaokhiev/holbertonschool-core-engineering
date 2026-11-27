@@ -11,7 +11,7 @@ async def connection_handler(websocket):
 
 
 async def main():
-    server = await serve(connection_handler, "localhost", 8765)
+    server = await serve(connection_handler, "127.0.0.1", 8765)
     await server.serve_forever()
 
 if __name__ == "__main__":
