@@ -6,6 +6,7 @@ from websockets.exceptions import ConnectionClosed
 
 connected_clients = set()
 
+
 async def connection_handler(websocket):
     connected_clients.add(websocket)
     try:
