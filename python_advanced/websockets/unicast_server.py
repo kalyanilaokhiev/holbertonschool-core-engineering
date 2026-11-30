@@ -12,7 +12,12 @@ async def connection_handler(websocket):
     try:
         async for message in websocket:
             if isinstance(message, str):
-                await websocket.send(f"U:{message}")
+                # sends to all clients
+                for client in list(connected_clients):
+                    try:
+                        await client.send(f"B:{message}")
+                    except ConnectionClosed:
+                        connected_clients.discard(client)
     except ConnectionClosed:
         pass
     finally:
